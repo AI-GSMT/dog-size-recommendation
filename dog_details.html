@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}About Your {{ dog_info.breed_name | default('Dog') }} - Dog Size Estimator{% endblock %}
+
+{% block content %}
+<div class="dog-details-container">
+    <header class="dog-details-header">
+        <h2>Discover Your {{ dog_info.breed_name | default('Dog') }}</h2>
+        <p class="lead">Insights for age context: {{ dog_info.age_context | default('General') }}</p>
+    </header>
+
+    {% if dog_info %}
+    <div class="dog-info-grid">
+        <section class="dog-info-card overview-card">
+            <h3><i class="icon-paw"></i> Breed Overview</h3>
+            <p>{{ dog_info.overview | default('No overview available.') }}</p>
+        </section>
+
+        {% if dog_info.temperament %}
+        <section class="dog-info-card">
+            <h3><i class="icon-heart"></i> Temperament</h3>
+            <ul>
+                {% for trait in dog_info.temperament %}
+                <li>{{ trait }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        {% if dog_info.physical_traits %}
+        <section class="dog-info-card">
+            <h3><i class="icon-ruler"></i> Physical Traits</h3>
+            <p><strong>Size:</strong> {{ dog_info.physical_traits.size | default('N/A') }}</p>
+            <p><strong>Coat:</strong> {{ dog_info.physical_traits.coat | default('N/A') }}</p>
+            <p><strong>Lifespan:</strong> {{ dog_info.physical_traits.lifespan | default('N/A') }}</p>
+        </section>
+        {% endif %}
+
+        {% if dog_info.care_essentials %}
+        <section class="dog-info-card">
+            <h3><i class="icon-medkit"></i> Care Essentials</h3>
+            <p><strong>Exercise Needs:</strong> {{ dog_info.care_essentials.exercise_needs | default('N/A') }}</p>
+            <p><strong>Grooming Needs:</strong> {{ dog_info.care_essentials.grooming_needs | default('N/A') }}</p>
+            <p><strong>Trainability:</strong> {{ dog_info.care_essentials.trainability | default('N/A') }}</p>
+        </section>
+        {% endif %}
+        
+        {% if dog_info.fun_facts %}
+        <section class="dog-info-card">
+            <h3><i class="icon-star"></i> Fun Facts</h3>
+            <ul>
+                {% for fact in dog_info.fun_facts %}
+                <li>{{ fact }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        {% if dog_info.common_behaviors %}
+        <section class="dog-info-card">
+            <h3><i class="icon-lightbulb"></i> Common Behaviors & Quirks</h3>
+             <ul>
+                {% for behavior in dog_info.common_behaviors %}
+                <li>{{ behavior }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        {% if dog_info.shopping_guide_keywords %}
+        <section class="dog-info-card shopping-guide-card">
+            <h3><i class="icon-cart"></i> Shopping Guide Ideas</h3>
+            <p>When shopping for your {{ dog_info.breed_name | default('dog') }}, consider looking for items related to:</p>
+            <ul>
+                {% for keyword in dog_info.shopping_guide_keywords %}
+                <li>{{ keyword }}</li>
+                {% endfor %}
+            </ul>
+            <a href="https://www.mascotas.cloud/" target="_blank" class="button button-small">Shop at Mascotas Cloud</a>
+        </section>
+        {% endif %}
+    </div>
+
+    <div class="cta-button" style="margin-top: 2rem;">
+        <a href="{{ url_for('upload') }}" class="button">Estimate Another Dog</a>
+        <a href="{{ url_for('index') }}" class="button button-secondary">Back to Home</a>
+    </div>
+
+    {% else %}
+    <div class="alert alert-warning">
+        <p>Sorry, detailed information for this dog could not be loaded.</p>
+    </div>
+    <div class="cta-button" style="margin-top: 2rem;">
+         <a href="{{ url_for('index') }}" class="button">Back to Home</a>
+    </div>
+    {% endif %}
+
+</div>
+
+{# Simple icon placeholders - replace with actual SVG or font icons for better look #}
+<style>
+    .dog-details-container { padding: 1rem; }
+    .dog-details-header { text-align: center; margin-bottom: 2rem; }
+    .dog-details-header h2 { font-size: 2.5rem; color: var(--primary); }
+    .dog-details-header .lead { font-size: 1.2rem; color: var(--neutral-700); }
+
+    .dog-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+    .dog-info-card {
+        background-color: #fff;
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+        border-left: 5px solid var(--secondary);
+    }
+    .dog-info-card h3 {
+        color: var(--secondary);
+        margin-top: 0;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+    }
+    .dog-info-card h3 i { margin-right: 0.5rem; } /* Basic icon styling */
+    .dog-info-card ul { list-style: disc; padding-left: 20px; margin-bottom: 0; }
+    .dog-info-card li { margin-bottom: 0.5rem; }
+    .overview-card { grid-column: 1 / -1; border-left-color: var(--accent-1); } /* Make overview span full width */
+    .overview-card h3 { color: var(--accent-1); }
+    .shopping-guide-card { border-left-color: var(--accent-4); }
+    .shopping-guide-card h3 { color: var(--accent-4); }
+    .button-small { padding: 0.5rem 1rem; font-size: 0.9rem; }
+    .button-secondary { background-color: var(--neutral-700); }
+    .button-secondary:hover { background-color: var(--neutral-800); }
+
+    /* Basic Icon Styles (placeholders) */
+    .icon-paw::before { content: "🐾"; }
+    .icon-heart::before { content: "❤️"; }
+    .icon-ruler::before { content: "📏"; }
+    .icon-medkit::before { content: "⚕️"; }
+    .icon-star::before { content: "⭐"; }
+    .icon-lightbulb::before { content: "💡"; }
+    .icon-cart::before { content: "🛒"; }
+
+</style>
+{% endblock %}

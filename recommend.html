@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}Estimation Results - Dog Size Estimator{% endblock %}
+
+{% block content %}
+    <h2>Estimation Results</h2>
+
+    {% if results %}
+        <div class="results-container">
+            <div class="results-image">
+                <h3>Uploaded Image</h3>
+                {% if image_b64 %}
+                    <img src="data:image/jpeg;base64,{{ image_b64 }}" alt="Uploaded Dog Image">
+                {% else %}
+                    <p>(Image could not be displayed)</p>
+                {% endif %}
+            </div>
+
+            <div class="results-details">
+                {% if results.errors %}
+                <div class="results-section errors">
+                    <h3>Processing Issues Encountered</h3>
+                    <ul>
+                        {% for error in results.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    <p>Some estimations might be affected. We apologize for any inconvenience.</p>
+                </div>
+                {% endif %}
+
+                <div class="results-section photo-analysis-summary">
+                    <h3>About Your Dog (from Photo Analysis)</h3>
+                    {% if results.ai_estimates and results.ai_estimates.breed_age %}
+                        {% set breed = results.ai_estimates.breed_age.breed_estimate | default('this type of dog') %}
+                        {% set age = results.ai_estimates.breed_age.age_estimate | default('this age') %}
+                        {% set breed_confidence = results.ai_estimates.breed_age.breed_confidence | lower if results.ai_estimates.breed_age.breed_confidence else 'unknown' %}
+                        {% set age_confidence = results.ai_estimates.breed_age.age_confidence | lower if results.ai_estimates.breed_age.age_confidence else 'unknown' %}
+
+                        <p class="analysis-paragraph">
+                            Based on the photo you provided, our analysis suggests your companion might be
+                            {% if breed == 'Unknown' or breed == 'N/A' or breed == 'this type of dog' %}
+                                a lovely dog whose specific breed was a bit tricky to pinpoint from this photo.
+                            {% elif breed_confidence == 'high' %}
+                                a <strong>{{ breed | replace("_", " ") | title }}</strong>. We're quite confident about this!
+                            {% elif breed_confidence == 'medium' %}
+                                a <strong>{{ breed | replace("_", " ") | title }}</strong>, or a similar type of dog.
+                            {% else %}
+                                a <strong>{{ breed | replace("_", " ") | title }}</strong>. It has some features of this breed, though a clear identification was challenging.
+                            {% endif %}
+                            
+                            It appears to be
+                            {% if age == 'Unknown' or age == 'N/A' or age == 'this age' %}
+                                at an age that's hard to determine precisely from the image alone.
+                            {% elif age_confidence == 'high' %}
+                                a full-grown <strong>{{ age | lower }}</strong>.
+                            {% elif age_confidence == 'medium' %}
+                                around the <strong>{{ age | lower }}</strong> stage of life.
+                            {% else %}
+                                possibly an <strong>{{ age | lower }}</strong>, though the exact age can be hard to tell from a picture alone.
+                            {% endif %}
+                        </p>
+                        <p class="analysis-confidence-note">
+                            These insights are based on a visual analysis of the image. The overall confidence in these initial observations for measurement is considered <strong>{{ results.final_measurements.confidence_level | default('Medium') }}</strong>.
+                        </p>
+                    {% else %}
+                        <p class="analysis-paragraph">We couldn't determine specific breed or age details from this photo, but we'll proceed with general estimations for measurements.</p>
+                    {% endif %}
+                </div>
+
+                <div class="results-section measurements">
+                    <h3>Estimated Measurements</h3>
+                    <ul>
+                        {% for key, data in results.final_measurements.items() %}
+                            {% if data is mapping and 'value' in data and data.value is not none %}
+                                <li>
+                                    <strong>{{ key | replace('_', ' ') | title }}:</strong>
+                                    {{ data.value }} {{ data.unit }}
+                                    <span class="uncertainty">(+/- {{ data.uncertainty }} {{ data.unit }})</span>
+                                </li>
+                            {% elif key not in ['measurement_basis', 'confidence_level'] and (data is not mapping or 'value' not in data or data.value is none) %}
+                                 <li><strong>{{ key | replace('_', ' ') | title }}:</strong> N/A</li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="results-section recommendation">
+                    <h3>Clothing Recommendation</h3>
+                    {% if results.recommendation and results.recommendation.size != 'N/A' %}
+                        <p><strong>Recommended Size:</strong> <span class="rec-size">{{ results.recommendation.size }}</span></p>
+                        <p><strong>Fit Type:</strong> {{ results.recommendation.fit_type | default('N/A') }}</p>
+                        <p><strong>Reasoning:</strong> {{ results.recommendation.reasoning | default('Could not determine recommendation.') }}</p>
+                        <div class="cta-button">
+                             <a href="{{ results.recommendation.shop_url | default('https://www.mascotas.cloud/') }}" target="_blank" rel="noopener noreferrer" class="button">Shop Now at Mascotas Cloud</a>
+                        </div>
+                    {% else %}
+                        <p>Could not generate a clothing recommendation based on the available estimates.</p>
+                         <p>{{ results.recommendation.reasoning | default('') }}</p>
+                    {% endif %}
+                </div>
+
+                <h3>Reference Clothing Chart (Mascotas Cloud)</h3>
+                <table class="clothing-chart">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Weight (kg)</th>
+                            <th>Body Length (cm)</th>
+                            <th>Neck (cm)</th>
+                            <th>Chest (cm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for size_code, measurements_data in size_chart_for_display.items() %}
+                            <tr class="{{ 'highlight' if size_code == results.recommendation.size else '' }}">
+                                <td>{{ size_code }}</td>
+                                <td>{{ measurements_data.weight_kg[0] }} - {{ measurements_data.weight_kg[1] }}</td>
+                                <td>{{ measurements_data.body_length_cm[0] }} - {{ measurements_data.body_length_cm[1] }}</td>
+                                <td>{{ measurements_data.neck_cm[0] }} - {{ measurements_data.neck_cm[1] }}</td>
+                                <td>{{ measurements_data.chest_cm[0] }} - {{ measurements_data.chest_cm[1] }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                
+                {% if results.ai_estimates and results.ai_estimates.breed_age and results.ai_estimates.breed_age.breed_estimate and results.ai_estimates.breed_age.breed_estimate not in ['Unknown', 'N/A', 'this type of dog'] %}
+                <div class="cta-button" style="margin-top: 1.5rem;">
+                    <a href="{{ url_for('dog_details_page', breed=results.ai_estimates.breed_age.breed_estimate, age=results.ai_estimates.breed_age.age_estimate) }}" class="button button-secondary">Learn More About {{ results.ai_estimates.breed_age.breed_estimate | replace("_", " ") | title }}s</a>
+                </div>
+                {% endif %}
+
+
+                <div class="disclaimer">
+                    <h4>Important Notes</h4>
+                    <ul>
+                        <li>These measurements are estimates based on visual analysis and include a potential range of variation.</li>
+                        <li>For the most accurate fit, especially for growing puppies or uniquely proportioned dogs, we always recommend measuring your dog manually with a tape measure.</li>
+                        <li>Clothing recommendations are based on the provided Mascotas Cloud size chart. Sizing can vary between brands.</li>
+                        <li>Results may vary depending on the clarity, angle, and lighting of the uploaded photo.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+         <div class="cta-button" style="margin-top: 2rem;">
+            <a href="{{ url_for('upload') }}" class="button">Try Another Image</a>
+        </div>
+    {% else %}
+        <p>No results available. Please go back and upload an image.</p>
+         <div class="cta-button">
+            <a href="{{ url_for('upload') }}" class="button">Upload Image</a>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+{% endblock %}
