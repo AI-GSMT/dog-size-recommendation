@@ -4,6 +4,7 @@ A Flask web app that estimates a dog's body measurements from a single photo and
 
 ![Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white)
+![Tests](https://github.com/AI-GSMT/dog-size-recommendation/actions/workflows/tests.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 > **Estimates only.** Measurements come from visual analysis and carry a margin of error. For a guaranteed fit — especially for puppies or unusually proportioned dogs — measure your dog with a tape measure. This project is not affiliated with Mascotas Cloud; sizing can vary between brands.
@@ -166,7 +167,6 @@ Then open <http://127.0.0.1:8000>. The container runs the app with Gunicorn.
 - More reference size charts for other retailers.
 - User-adjustable measurements before generating a recommendation.
 - Optional batch upload for multiple dogs.
-- CI workflow running `pytest` on every pull request.
 
 ## License
 
