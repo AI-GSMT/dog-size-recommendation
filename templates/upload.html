@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Image - Dog Size Estimator{% endblock %}
+
+{% block content %}
+    <div class="slideshow-background"
+         id="dogSlideshow"
+         data-slideshow
+         data-images='{{ slideshow_images | tojson }}'
+         data-static-base="{{ url_for('static', filename='dog_images/') }}"
+         aria-hidden="true">
+        <!-- Background images are inserted by static/js/script.js -->
+    </div>
+
+    <div class="upload-container">
+        <h2>Upload Your Dog's Photo</h2>
+        <p>Upload a clear photo of your dog for AI-powered size estimation and clothing recommendations.</p>
+
+        <form method="post" enctype="multipart/form-data" action="{{ url_for('main.upload') }}" id="uploadForm">
+            <div class="form-group">
+                <div class="form-upload-container" id="dropArea">
+                    <div class="form-upload-icon" aria-hidden="true">📷</div>
+                    <p><strong>Drag and drop your image here</strong></p>
+                    <p>or</p>
+                    <label for="image_file" class="sr-only">Choose a dog photo</label>
+                    <input type="file" id="image_file" name="image_file" accept="image/png, image/jpeg, image/webp" required style="display: none;">
+                    <button type="button" id="selectFileBtn" class="button" style="margin-bottom: 1rem;">Select File</button>
+                    <span id="file-name-display" aria-live="polite"></span>
+                </div>
+                <p class="form-help">Supported formats: JPG, PNG, WEBP. Side view photos work best for accurate measurements.</p>
+            </div>
+
+            <div class="disclaimer">
+                <h4>For Best Results:</h4>
+                <ul>
+                    <li>Use a clear, well-lit photo with your dog in a natural standing position.</li>
+                    <li>Side-view photos work best for accurate measurements.</li>
+                    <li>Make sure your dog is the main subject in the photo.</li>
+                </ul>
+            </div>
+
+            <button type="submit" class="button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/>
+                </svg>
+                Estimate Size
+            </button>
+        </form>
+
+        <div id="loadingMessage" class="hidden" role="status">
+            <p>Please wait, while we estimate the size of your pet...</p>
+        </div>
+    </div>
+{% endblock %}

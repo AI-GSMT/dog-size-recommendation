@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estimate your dog's body measurements and clothing size from a photo.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>{% block title %}Dog Size Estimator{% endblock %}</title>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+        <h1><a href="{{ url_for('main.index') }}">Dog Size &amp; Clothing Estimator</a></h1>
+        <nav aria-label="Main navigation">
+            <a href="{{ url_for('main.index') }}">Home</a> |
+            <a href="{{ url_for('main.upload') }}">New Estimate</a>
+        </nav>
+    </header>
+
+    <main class="container" id="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages" role="status">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© {{ current_year }} Dog Size Estimator App. Estimations are approximate.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

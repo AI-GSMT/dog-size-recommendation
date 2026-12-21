@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}API Test | Dog Size Estimator{% endblock %}
+
+{% block content %}
+  <h2 class="mb-4">API Configuration Check</h2>
+  <p class="form-help">This page only reports local configuration; it does not send a request to the AI service.</p>
+
+  <div class="alert alert-success">
+    <h4>Configuration Status:</h4>
+    <p><strong>API Key Configured:</strong> {{ result.api_key_configured }}</p>
+    <p><strong>API Key Prefix:</strong> {{ result.api_key_prefix }}</p>
+    <p><strong>Gemini Model Name:</strong> {{ result.gemini_model_name }}</p>
+    <p><strong>Gemini SDK Status:</strong> {{ result.gemini_sdk_status }}</p>
+  </div>
+
+  <p class="mt-4">
+    <a href="{{ url_for('main.index') }}" class="btn btn-primary button">Back to Home</a>
+  </p>
+{% endblock %}

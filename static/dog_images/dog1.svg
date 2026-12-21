@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Playful dog illustration</title>
+  <desc id="desc">A simple illustrated dog on a warm gradient background.</desc>
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe0b2"/>
+      <stop offset="1" stop-color="#ff8a65"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg1)"/>
+  <circle cx="120" cy="110" r="38" fill="#ffffff" opacity="0.25"/>
+  <circle cx="690" cy="470" r="70" fill="#ffffff" opacity="0.18"/>
+  <circle cx="660" cy="120" r="22" fill="#ffffff" opacity="0.3"/>
+  <ellipse cx="410" cy="500" rx="230" ry="34" fill="#000000" opacity="0.14"/>
+  <path d="M560 300 C640 270 690 190 700 140" fill="none" stroke="#5d4037" stroke-width="26" stroke-linecap="round"/>
+  <ellipse cx="430" cy="335" rx="160" ry="88" fill="#8d6e63"/>
+  <rect x="330" y="380" width="34" height="120" rx="17" fill="#6d4c41"/>
+  <rect x="385" y="390" width="34" height="112" rx="17" fill="#5d4037"/>
+  <rect x="500" y="380" width="34" height="120" rx="17" fill="#6d4c41"/>
+  <rect x="545" y="390" width="34" height="112" rx="17" fill="#5d4037"/>
+  <circle cx="270" cy="245" r="68" fill="#a1887f"/>
+  <ellipse cx="200" cy="270" rx="58" ry="40" fill="#bcaaa4"/>
+  <ellipse cx="165" cy="262" rx="20" ry="15" fill="#3e2723"/>
+  <circle cx="255" cy="228" r="11" fill="#1b1b1b"/>
+  <path d="M282 190 C318 150 352 170 340 230 C328 262 296 268 282 240 Z" fill="#5d4037"/>
+  <path d="M214 300 Q240 318 268 300" fill="none" stroke="#3e2723" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="270" cy="470" r="10" fill="#ffffff" opacity="0.5"/>
+</svg>

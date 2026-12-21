@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome - Dog Size Estimator{% endblock %}
+
+{% block content %}
+    <div class="slideshow-container-wrapper">
+        <div class="js-slideshow-container"
+             data-slideshow
+             data-images='{{ slideshow_images | tojson }}'
+             data-static-base="{{ url_for('static', filename='dog_images/') }}"
+             role="region"
+             aria-label="Photos of dogs">
+            {% if not slideshow_images %}
+            <p class="slideshow-empty-message">
+                No images found for the slideshow. Add images to the 'static/dog_images' folder.
+            </p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="welcome-section">
+        <h2>Find the Perfect Fit for Your Dog</h2>
+        <p class="lead">Upload a photo of your dog to get size measurements and personalized clothing recommendations.</p>
+
+        <div class="cta-button">
+            <a href="{{ url_for('main.upload') }}" class="button">Get Started Now</a>
+        </div>
+
+        <div class="disclaimer">
+            <h4>Important Information</h4>
+            <ul>
+                <li>All measurements are estimates based on visual analysis and include a potential range of variation.</li>
+                <li>For the most accurate fit, especially for growing puppies or uniquely proportioned dogs, we always recommend measuring your dog manually with a tape measure.</li>
+                <li>Clothing recommendations are based on the provided Mascotas Cloud size chart. Sizing can vary between brands.</li>
+                <li>Results may vary depending on the clarity, angle, and lighting of the uploaded photo.</li>
+            </ul>
+        </div>
+    </div>
+{% endblock %}
